@@ -186,7 +186,7 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
 .labs-ribbon{position:relative;z-index:20;background:linear-gradient(90deg,var(--orange),var(--orange2));color:var(--dark);text-align:center;padding:11px 20px;font-size:13px;font-weight:700;letter-spacing:-0.01em;}
 .labs-ribbon a{color:var(--dark);text-decoration:underline;text-underline-offset:3px;margin-left:6px;}
 .labs-hero-card{position:relative;width:100%;max-width:560px;margin:0 auto 28px;padding:22px 24px 20px;border-radius:14px;background:linear-gradient(135deg,rgba(255,141,40,0.16),rgba(255,170,85,0.08));border:1.5px solid rgba(255,141,40,0.65);box-shadow:0 0 40px rgba(255,141,40,0.18);text-align:center;}
-.labs-hero-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--orange);color:var(--dark);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;white-space:nowrap;}
+.labs-hero-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--dark);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;white-space:nowrap;}
 .labs-hero-title{font-size:clamp(20px,2.6vw,26px);font-weight:800;color:#fff;letter-spacing:-0.03em;line-height:1.2;}
 .labs-hero-title em{font-family:'Fraunces',serif;font-style:italic;font-weight:900;color:var(--orange2);}
 .labs-hero-sub{font-size:13.5px;color:rgba(255,255,255,0.75);line-height:1.6;margin-top:8px;}
@@ -198,6 +198,12 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
 .labs-big-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-top:6px;position:relative;}
 .labs-dots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:250px;margin:24px auto 18px;position:relative;}
 .labs-dots span{aspect-ratio:1;border-radius:50%;border:2px solid var(--orange);background:rgba(255,141,40,0.15);}
+.labs-spots-h{position:relative;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+.labs-list{position:relative;list-style:none;text-align:left;display:flex;flex-direction:column;gap:16px;}
+.labs-list li{padding-left:30px;position:relative;}
+.labs-list li::before{content:"\2713";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:rgba(0,196,204,0.18);color:var(--accent);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.labs-list b{display:block;color:#fff;font-size:15px;font-weight:700;letter-spacing:-0.02em;}
+.labs-list span{display:block;color:rgba(255,255,255,0.68);font-size:13px;line-height:1.55;margin-top:2px;}
 .labs-spots-note{font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.6;position:relative;}
 .labs-steps{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
 .labs-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #e0eaf5;border-radius:10px;padding:16px 18px;}
@@ -210,11 +216,21 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
 @media(max-width:768px){
   .labs{padding:56px 24px;}
   .labs-inner{grid-template-columns:1fr;gap:32px;}
-  .labs-big{font-size:76px;}
   .labs-cta{width:100%;justify-content:center;}
   .labs-ribbon{font-size:12px;padding:10px 16px;}
   .labs-ribbon a{display:none;}
 }
+
+/* ── GHL wrapper reset: let this page run edge to edge ── */
+.c-section:has(.labs-ribbon),.c-row:has(.labs-ribbon),.c-column:has(.labs-ribbon),
+.c-section:has(.labs-ribbon) .inner,.c-custom-code:has(.labs-ribbon),.custom-code-container:has(.labs-ribbon){
+  padding:0!important;margin:0!important;max-width:100%!important;width:100%!important;border:0!important;box-shadow:none!important;background:transparent!important;}
+
+/* ── Hero spacing: no logo bar on this page, so less top padding ── */
+.hero{min-height:0!important;}
+.hero-inner{padding:72px 60px 80px!important;}
+@media(max-width:768px){.hero-inner{padding:48px 24px 56px!important;}}
+@media(max-width:420px){.hero-inner{padding:40px 16px 48px!important;}}
 </style>
 
 <!-- STICKY BAR -->
@@ -227,7 +243,7 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
 </div>
 
 <!-- OFFER RIBBON -->
-<div class="labs-ribbon">🧪 Free Starter Labs for the First 12 Care Plans <a href="#starter-labs">See how it works</a></div>
+<div class="labs-ribbon">🧪 Free Starter Labs for the First 12 Care Plans <a href="#starter-labs">Learn more</a></div>
 
 <!-- HERO -->
 <div class="hero">
@@ -241,9 +257,9 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
     <p class="hero-sub">You've seen the doctors. Done the protocols. Spent the money. And you're still sick. That's not a failure of your body — it's a failure of the question being asked. The right question isn't <em style="color:var(--accent);font-style:normal;font-weight:600;">what's making you sick.</em> It's what's blocking you from getting well.</p>
 
     <div class="labs-hero-card">
-      <div class="labs-hero-tag">Limited to 12</div>
+      <div class="labs-hero-tag">Our welcome gift</div>
       <div class="labs-hero-title">Free Starter Labs for the <em>First 12</em> Care Plans</div>
-      <div class="labs-hero-sub">Start your care plan after your Roadmap Call and your starter labs are on us. Once 12 care plans are claimed, this offer is gone.</div>
+      <div class="labs-hero-sub">When you start a care plan after your Roadmap Call, we cover your starter labs, so your provider can see the full picture from day one.</div>
     </div>
 
     <div style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:500px;margin:0 auto;">
@@ -256,7 +272,7 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
       <div class="price-label">One-time<br>kick-off call</div>
     </div>
 
-    <a href="#book" class="hero-cta">Claim My Spot — Book My Call <span class="hero-cta-arrow">→</span></a>
+    <a href="#book" class="hero-cta">Book My Health Roadmap Call <span class="hero-cta-arrow">→</span></a>
     </div>
     <div class="hero-trust">🔒 Secure checkout · Virtual via Zoom · Cancel anytime</div>
   </div>
@@ -266,22 +282,24 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
 <div class="labs" id="starter-labs">
   <div class="labs-inner">
     <div>
-      <div class="section-kicker">Limited Offer</div>
+      <div class="section-kicker">A Head Start on Healing</div>
       <h2 class="section-title">Free Starter Labs for the <em>First 12</em> Care Plans.</h2>
-      <p style="font-size:15px;color:var(--ink2);line-height:1.7;letter-spacing:-0.01em;">Every plan we build starts with the full picture, and labs are a big part of that picture. For the first 12 people who start a care plan, we're covering your starter labs so you can begin with real data instead of more guessing.</p>
+      <p style="font-size:15px;color:var(--ink2);line-height:1.7;letter-spacing:-0.01em;">Every plan we build starts with the full picture, and labs are a big part of that picture. For our first 12 new care plans, we're covering the starter labs, so you can begin with real answers instead of more guessing.</p>
       <div class="labs-steps">
         <div class="labs-step"><div class="labs-step-n">1</div><div><div class="labs-step-t">Book your Health Roadmap Call</div><div class="labs-step-d">40 minutes on Zoom for $19.99. We review your history and map where you are.</div></div></div>
         <div class="labs-step"><div class="labs-step-n">2</div><div><div class="labs-step-t">Start your care plan</div><div class="labs-step-d">If we're the right fit, we match you with a provider on Dr. Jaban's team.</div></div></div>
-        <div class="labs-step"><div class="labs-step-n">3</div><div><div class="labs-step-t">Your starter labs are free</div><div class="labs-step-d">Be one of the first 12 care plans and your starter labs are included at no cost.</div></div></div>
+        <div class="labs-step"><div class="labs-step-n">3</div><div><div class="labs-step-t">Your starter labs are free</div><div class="labs-step-d">Your starter labs are included at no cost, so your plan is built around your results.</div></div></div>
       </div>
-      <a href="#book" class="labs-cta">Claim My Spot →</a>
-      <p class="labs-fine">Applies to the first 12 new care plans started. Once 12 are claimed, the offer ends.</p>
+      <a href="#book" class="labs-cta">Book My Roadmap Call →</a>
+      <p class="labs-fine">Available for our first 12 new care plans.</p>
     </div>
-    <div class="labs-spots" aria-hidden="true">
-      <div class="labs-big">12</div>
-      <div class="labs-big-label">Care plans only</div>
-      <div class="labs-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="labs-spots-note">Starter labs included free for the first 12. After that, labs are billed as usual.</div>
+    <div class="labs-spots">
+      <div class="labs-spots-h">What it means for you</div>
+      <ul class="labs-list">
+        <li><b>Starter labs, covered</b><span>We take care of the cost of your starter labs.</span></li>
+        <li><b>Real data from day one</b><span>Your provider sees what's going on inside, not just your symptoms.</span></li>
+        <li><b>A plan built around you</b><span>Your next steps are based on your results, not guesswork.</span></li>
+      </ul>
     </div>
   </div>
 </div>
@@ -573,6 +591,12 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
 
 <script>
 (function(){
+  // Remove GHL's section/row/column padding around this block (fallback for browsers without :has).
+  var el=document.querySelector('.labs-ribbon');
+  for(var n=el&&el.parentElement; n && n!==document.body; n=n.parentElement){
+    n.style.setProperty('padding','0','important'); n.style.setProperty('margin','0','important');
+    n.style.setProperty('max-width','100%','important'); n.style.setProperty('width','100%','important');
+  }
   // Show the sticky bar once the visitor scrolls past the hero.
   var bar=document.getElementById('stickyBar');
   function onScroll(){ if(bar){ bar.classList.toggle('visible', window.scrollY > window.innerHeight*0.8); } }
