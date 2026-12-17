@@ -1,0 +1,585 @@
+<!-- NCF Discovery: Free Starter Labs for the First 12 Care Plans. Paste into the GHL Custom Code element. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fraunces:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:    #040e68;
+  --dark2:   #071280;
+  --bg-grad: linear-gradient(135deg, #040e68 0%, #0a1fa8 40%, #051575 100%);
+  --accent:  #00c4cc;
+  --accent2: #00e5ee;
+  --orange:  #ff8d28;
+  --orange2: #ffaa55;
+  --ink:     #0d1440;
+  --ink2:    #2a3a6e;
+  --muted:   #7a8ab0;
+  --border:  rgba(0,196,204,0.2);
+  --cream:   #f0f8ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-x:hidden;line-height:1.6;letter-spacing:-0.01em;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--bg-grad);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+.hero-glow1{position:absolute;top:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(0,196,204,0.15) 0%,transparent 65%);pointer-events:none;}
+.hero-glow2{position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,141,40,0.08) 0%,transparent 65%);pointer-events:none;}
+.hero-glow3{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(0,196,204,0.06) 0%,transparent 60%);pointer-events:none;}
+
+.nav{position:absolute;top:0;left:0;right:0;padding:24px 60px;display:flex;justify-content:space-between;align-items:center;z-index:10;}
+.nav-logo{height:44px;width:auto;}
+.nav-btn{background:var(--orange);color:#fff;font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.5px;padding:10px 22px;border-radius:100px;text-decoration:none;box-shadow:0 4px 16px rgba(255,141,40,0.4);transition:all 0.2s;}
+.nav-btn:hover{background:var(--orange2);transform:translateY(-1px);}
+
+.hero-inner{max-width:900px;margin:0 auto;padding:120px 60px 80px;text-align:center;position:relative;z-index:2;}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(0,196,204,0.12);border:1px solid rgba(0,196,204,0.3);border-radius:100px;padding:6px 16px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:28px;}
+.hero-kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);}
+.hero-title{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.05;color:#fff;margin-bottom:24px;letter-spacing:-0.04em;text-shadow:0 4px 40px rgba(0,0,0,0.4);}
+.hero-title em{font-family:'Fraunces',serif;font-style:italic;font-weight:900;color:var(--accent);text-shadow:0 0 40px rgba(0,196,204,0.5);}
+.hero-sub{font-size:18px;color:rgba(255,255,255,0.78);line-height:1.7;max-width:620px;margin:0 auto 40px;letter-spacing:-0.01em;}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;padding:18px 40px;border-radius:10px;text-decoration:none;box-shadow:0 6px 32px rgba(255,141,40,0.5);transition:all 0.2s;letter-spacing:-0.02em;}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(255,141,40,0.6);}
+.hero-cta-arrow{font-size:20px;transition:transform 0.2s;}
+.hero-cta:hover .hero-cta-arrow{transform:translateX(4px);}
+.hero-trust{margin-top:20px;font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:0.5px;}
+
+/* price badge */
+.price-badge{display:flex;justify-content:center;align-items:center;gap:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 24px;margin-bottom:36px;}
+.price-old{font-size:14px;color:rgba(255,255,255,0.35);text-decoration:line-through;}
+.price-new{font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.04em;}
+.price-label{font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;}
+.price-divider{width:1px;height:32px;background:rgba(255,255,255,0.15);}
+
+/* ── PAIN SECTION ── */
+.pain{background:#fff;padding:80px 60px;}
+.pain-inner{max-width:900px;margin:0 auto;}
+.section-kicker{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.section-title{font-size:clamp(28px,4vw,44px);font-weight:800;color:var(--ink);margin-bottom:16px;letter-spacing:-0.04em;line-height:1.1;}
+.section-title em{font-family:'Fraunces',serif;font-style:italic;font-weight:900;color:var(--orange);}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px;}
+.pain-item{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--cream);border:1px solid #e0eaf5;border-radius:10px;}
+.pain-icon{width:20px;height:20px;border-radius:50%;background:rgba(255,141,40,0.12);border:1px solid rgba(255,141,40,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:10px;color:var(--orange);}
+.pain-text{font-size:14px;color:var(--ink2);line-height:1.5;letter-spacing:-0.01em;}
+
+/* ── WHAT YOU GET ── */
+.offer{background:var(--bg-grad);padding:80px 60px;position:relative;overflow:hidden;}
+.offer::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,196,204,0.12) 0%,transparent 65%);pointer-events:none;}
+.offer-inner{max-width:900px;margin:0 auto;position:relative;z-index:1;}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;}
+.offer-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:24px;}
+.offer-card-num{font-family:'Fraunces',serif;font-size:40px;font-weight:900;font-style:italic;color:var(--accent);line-height:1;margin-bottom:10px;text-shadow:0 0 20px rgba(0,196,204,0.4);}
+.offer-card-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:-0.02em;}
+.offer-card-desc{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6;letter-spacing:-0.01em;}
+
+/* ── BONUSES ── */
+.bonuses{background:#fff;padding:80px 60px;}
+.bonuses-inner{max-width:900px;margin:0 auto;}
+.bonus-list{display:flex;flex-direction:column;gap:16px;margin-top:36px;}
+.bonus-item{display:flex;align-items:flex-start;gap:20px;padding:22px 24px;border:1px solid #e0eaf5;border-radius:12px;background:var(--cream);}
+.bonus-badge{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:100px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.bonus-content{}
+.bonus-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-0.02em;}
+.bonus-desc{font-size:13px;color:var(--muted);line-height:1.5;letter-spacing:-0.01em;}
+.bonus-value{font-size:12px;font-weight:600;color:var(--accent);margin-top:4px;}
+
+/* ── WHY DR JABAN ── */
+.why{background:var(--bg-grad);padding:80px 60px;position:relative;overflow:hidden;}
+.why::before{content:'';position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,196,204,0.1) 0%,transparent 65%);}
+.why-inner{max-width:900px;margin:0 auto;position:relative;z-index:1;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);margin-top:40px;border-radius:12px;overflow:hidden;}
+.why-card{background:rgba(255,255,255,0.04);padding:28px 24px;}
+.why-num{font-family:'Fraunces',serif;font-size:44px;font-weight:900;font-style:italic;color:var(--accent);line-height:1;margin-bottom:12px;text-shadow:0 0 20px rgba(0,196,204,0.4);}
+.why-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:-0.02em;}
+.why-desc{font-size:13px;color:rgba(255,255,255,0.60);line-height:1.65;letter-spacing:-0.01em;}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:#fff;padding:80px 60px;}
+.testi-inner{max-width:900px;margin:0 auto;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.testi-card{border:1px solid #e0eaf5;border-radius:12px;padding:24px;background:var(--cream);}
+.testi-stars{color:#f5c842;font-size:13px;letter-spacing:2px;margin-bottom:12px;}
+.testi-text{font-size:14px;color:var(--ink2);line-height:1.65;font-style:italic;margin-bottom:14px;letter-spacing:-0.01em;}
+.testi-name{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+/* ── FINAL CTA ── */
+.final-cta{background:var(--bg-grad);padding:100px 60px;text-align:center;position:relative;overflow:hidden;}
+.final-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(0,196,204,0.12) 0%,transparent 60%);}
+.final-cta-inner{max-width:680px;margin:0 auto;position:relative;z-index:1;}
+.final-cta-title{font-size:clamp(32px,5vw,56px);font-weight:800;color:#fff;letter-spacing:-0.04em;line-height:1.05;margin-bottom:20px;text-shadow:0 4px 30px rgba(0,0,0,0.3);}
+.final-cta-title em{font-family:'Fraunces',serif;font-style:italic;font-weight:900;color:var(--accent);}
+.final-cta-sub{font-size:17px;color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:40px;letter-spacing:-0.01em;}
+.final-cta-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-size:17px;font-weight:700;padding:20px 48px;border-radius:10px;text-decoration:none;box-shadow:0 6px 32px rgba(255,141,40,0.5);transition:all 0.2s;letter-spacing:-0.02em;}
+.final-cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(255,141,40,0.65);}
+.final-cta-note{margin-top:16px;font-size:12px;color:rgba(255,255,255,0.35);}
+.final-price{display:inline-flex;align-items:center;gap:12px;margin-bottom:32px;}
+.final-price-old{font-size:16px;color:rgba(255,255,255,0.3);text-decoration:line-through;}
+.final-price-new{font-size:48px;font-weight:800;color:#fff;letter-spacing:-0.05em;}
+.final-price-cents{font-size:24px;font-weight:600;color:var(--accent);}
+
+/* ── DISCLAIMER ── */
+.disclaimer{background:#040e68;padding:32px 60px;text-align:center;font-size:11px;color:rgba(255,255,255,0.3);line-height:1.7;letter-spacing:-0.01em;}
+
+/* ── STICKY BOTTOM ── */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(4,14,104,0.97);backdrop-filter:blur(12px);border-top:1px solid rgba(0,196,204,0.2);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;z-index:100;transform:translateY(100%);transition:transform 0.4s ease;}
+.sticky-bar.visible{transform:translateY(0);}
+.sticky-bar-text{font-size:14px;font-weight:600;color:#fff;letter-spacing:-0.02em;}
+.sticky-bar-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px;}
+.sticky-bar-btn{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-size:12px;font-weight:700;padding:12px 28px;border-radius:8px;text-decoration:none;box-shadow:0 4px 16px rgba(255,141,40,0.4);white-space:nowrap;letter-spacing:-0.01em;}
+
+@media(max-width:768px){
+  /* NAV */
+  .nav{padding:16px 24px;}
+  .nav-btn{font-size:10px;padding:8px 16px;}
+
+  /* HERO */
+  .hero-inner{padding:90px 24px 56px;text-align:center;}
+  .price-badge{flex-direction:column;gap:8px;padding:16px 20px;}
+  .price-divider{width:80px;height:1px;}
+  .hero-cta{width:100%;justify-content:center;font-size:14px;padding:16px 24px;}
+  .hero-trust{font-size:11px;}
+
+  /* SECTIONS */
+  .pain,.offer,.bonuses,.why,.testimonials,.final-cta{padding:56px 24px;}
+  .section-title{font-size:26px !important;}
+
+  /* GRIDS — all single column */
+  .pain-grid,.offer-grid,.why-grid,.testi-grid,.rq-grid{grid-template-columns:1fr;}
+
+  /* PROTOCOL STEPS */
+  .proto-col{grid-template-columns:60px 1fr !important;}
+
+  /* BONUSES */
+  .bonus-item{flex-direction:column;gap:10px;}
+
+  /* MEET DR JABAN */
+  .meet-inner{grid-template-columns:1fr !important;gap:32px !important;}
+  .meet-photo{align-items:center !important;}
+  .meet-photo > div:first-child{width:200px !important;height:200px !important;}
+  .meet-stats{grid-template-columns:1fr 1fr !important;}
+
+  /* FINAL CTA */
+  .final-cta-btn{width:100%;justify-content:center;font-size:15px;padding:18px 24px;}
+  .final-price{flex-direction:row;align-items:baseline;}
+
+  /* STICKY BAR */
+  .sticky-bar{padding:12px 20px;gap:12px;}
+  .sticky-bar-text{font-size:12px;}
+  .sticky-bar-btn{font-size:11px;padding:10px 16px;}
+
+  /* SCHEDULER SECTION */
+  #book{padding:48px 24px 0 !important;}
+
+  /* WHY NUMBERS */
+  .why-num{font-size:36px !important;}
+}
+
+@media(max-width:420px){
+  .hero-inner{padding:80px 16px 48px;}
+  .pain,.offer,.bonuses,.why,.testimonials,.final-cta{padding:48px 16px;}
+  .intro-stats{grid-template-columns:1fr !important;}
+  #book{padding:40px 16px 0 !important;}
+}
+
+/* ── FREE STARTER LABS (new) ── */
+.labs-ribbon{position:relative;z-index:20;background:linear-gradient(90deg,var(--orange),var(--orange2));color:var(--dark);text-align:center;padding:11px 20px;font-size:13px;font-weight:700;letter-spacing:-0.01em;}
+.labs-ribbon a{color:var(--dark);text-decoration:underline;text-underline-offset:3px;margin-left:6px;}
+.labs-hero-card{position:relative;width:100%;max-width:560px;margin:0 auto 28px;padding:22px 24px 20px;border-radius:14px;background:linear-gradient(135deg,rgba(255,141,40,0.16),rgba(255,170,85,0.08));border:1.5px solid rgba(255,141,40,0.65);box-shadow:0 0 40px rgba(255,141,40,0.18);text-align:center;}
+.labs-hero-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--orange);color:var(--dark);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;white-space:nowrap;}
+.labs-hero-title{font-size:clamp(20px,2.6vw,26px);font-weight:800;color:#fff;letter-spacing:-0.03em;line-height:1.2;}
+.labs-hero-title em{font-family:'Fraunces',serif;font-style:italic;font-weight:900;color:var(--orange2);}
+.labs-hero-sub{font-size:13.5px;color:rgba(255,255,255,0.75);line-height:1.6;margin-top:8px;}
+.labs{background:var(--cream);padding:80px 60px;border-top:1px solid #e0eaf5;border-bottom:1px solid #e0eaf5;}
+.labs-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;}
+.labs-spots{background:var(--bg-grad);border-radius:16px;padding:32px 28px;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(4,14,104,0.25);}
+.labs-spots::before{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;background:radial-gradient(circle,rgba(255,141,40,0.18) 0%,transparent 65%);}
+.labs-big{font-family:'Fraunces',serif;font-style:italic;font-weight:900;font-size:96px;line-height:1;color:var(--orange);text-shadow:0 0 40px rgba(255,141,40,0.45);position:relative;}
+.labs-big-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-top:6px;position:relative;}
+.labs-dots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:250px;margin:24px auto 18px;position:relative;}
+.labs-dots span{aspect-ratio:1;border-radius:50%;border:2px solid var(--orange);background:rgba(255,141,40,0.15);}
+.labs-spots-note{font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.6;position:relative;}
+.labs-steps{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+.labs-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #e0eaf5;border-radius:10px;padding:16px 18px;}
+.labs-step-n{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--orange);color:var(--dark);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.labs-step-t{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+.labs-step-d{font-size:13px;color:var(--ink2);line-height:1.55;margin-top:2px;}
+.labs-cta{display:inline-flex;margin-top:24px;align-items:center;gap:10px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-size:15px;font-weight:700;padding:16px 32px;border-radius:10px;text-decoration:none;box-shadow:0 6px 24px rgba(255,141,40,0.4);letter-spacing:-0.02em;}
+.labs-fine{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:14px;}
+.final-labs{display:inline-block;margin:0 auto 28px;padding:10px 20px;border-radius:100px;border:1px solid rgba(255,141,40,0.6);background:rgba(255,141,40,0.12);color:var(--orange2);font-size:13px;font-weight:700;letter-spacing:-0.01em;}
+@media(max-width:768px){
+  .labs{padding:56px 24px;}
+  .labs-inner{grid-template-columns:1fr;gap:32px;}
+  .labs-big{font-size:76px;}
+  .labs-cta{width:100%;justify-content:center;}
+  .labs-ribbon{font-size:12px;padding:10px 16px;}
+  .labs-ribbon a{display:none;}
+}
+</style>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div>
+    <div class="sticky-bar-text">Free Starter Labs for the First 12 Care Plans</div>
+    <div class="sticky-bar-sub">Starts with a 40-min Health Roadmap Call · $19.99</div>
+  </div>
+  <a href="#book" class="sticky-bar-btn">Book My Call →</a>
+</div>
+
+<!-- OFFER RIBBON -->
+<div class="labs-ribbon">🧪 Free Starter Labs for the First 12 Care Plans <a href="#starter-labs">See how it works</a></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-glow3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-kicker"><div class="hero-kicker-dot"></div>Root Cause Medicine · Virtual Worldwide</div>
+    <h1 class="hero-title">Your Body Isn't<br><em>Broken.</em><br>It's Been Ignored.</h1>
+    <p class="hero-sub">You've seen the doctors. Done the protocols. Spent the money. And you're still sick. That's not a failure of your body — it's a failure of the question being asked. The right question isn't <em style="color:var(--accent);font-style:normal;font-weight:600;">what's making you sick.</em> It's what's blocking you from getting well.</p>
+
+    <div class="labs-hero-card">
+      <div class="labs-hero-tag">Limited to 12</div>
+      <div class="labs-hero-title">Free Starter Labs for the <em>First 12</em> Care Plans</div>
+      <div class="labs-hero-sub">Start your care plan after your Roadmap Call and your starter labs are on us. Once 12 care plans are claimed, this offer is gone.</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:500px;margin:0 auto;">
+    <div class="price-badge">
+      <div>
+        <div class="price-old">$140 value</div>
+        <div class="price-new">$19<span style="font-size:22px;color:#fff">.99</span></div>
+      </div>
+      <div class="price-divider"></div>
+      <div class="price-label">One-time<br>kick-off call</div>
+    </div>
+
+    <a href="#book" class="hero-cta">Claim My Spot — Book My Call <span class="hero-cta-arrow">→</span></a>
+    </div>
+    <div class="hero-trust">🔒 Secure checkout · Virtual via Zoom · Cancel anytime</div>
+  </div>
+</div>
+
+<!-- FREE STARTER LABS -->
+<div class="labs" id="starter-labs">
+  <div class="labs-inner">
+    <div>
+      <div class="section-kicker">Limited Offer</div>
+      <h2 class="section-title">Free Starter Labs for the <em>First 12</em> Care Plans.</h2>
+      <p style="font-size:15px;color:var(--ink2);line-height:1.7;letter-spacing:-0.01em;">Every plan we build starts with the full picture, and labs are a big part of that picture. For the first 12 people who start a care plan, we're covering your starter labs so you can begin with real data instead of more guessing.</p>
+      <div class="labs-steps">
+        <div class="labs-step"><div class="labs-step-n">1</div><div><div class="labs-step-t">Book your Health Roadmap Call</div><div class="labs-step-d">40 minutes on Zoom for $19.99. We review your history and map where you are.</div></div></div>
+        <div class="labs-step"><div class="labs-step-n">2</div><div><div class="labs-step-t">Start your care plan</div><div class="labs-step-d">If we're the right fit, we match you with a provider on Dr. Jaban's team.</div></div></div>
+        <div class="labs-step"><div class="labs-step-n">3</div><div><div class="labs-step-t">Your starter labs are free</div><div class="labs-step-d">Be one of the first 12 care plans and your starter labs are included at no cost.</div></div></div>
+      </div>
+      <a href="#book" class="labs-cta">Claim My Spot →</a>
+      <p class="labs-fine">Applies to the first 12 new care plans started. Once 12 are claimed, the offer ends.</p>
+    </div>
+    <div class="labs-spots" aria-hidden="true">
+      <div class="labs-big">12</div>
+      <div class="labs-big-label">Care plans only</div>
+      <div class="labs-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="labs-spots-note">Starter labs included free for the first 12. After that, labs are billed as usual.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN SECTION -->
+<div class="pain">
+  <div class="pain-inner">
+    <div class="section-kicker">Sound Familiar?</div>
+    <h2 class="section-title">You're not broken.<br>You're <em>overdrawn.</em></h2>
+    <p style="font-size:15px;color:var(--ink2);line-height:1.7;max-width:640px;margin-bottom:32px;letter-spacing:-0.01em;">Think of your energy like a bank account. Your body needs 50% just to keep you alive. Add your job, your relationships, your infections, your protocols — and most people are deeply overdrawn before they've done a single thing to actually heal.</p>
+    <div class="pain-grid">
+      <div class="pain-item"><div class="pain-icon">✗</div><div class="pain-text">You've been told your labs are normal — but you feel anything but</div></div>
+      <div class="pain-item"><div class="pain-icon">✗</div><div class="pain-text">You've tried elimination diets, supplements, and protocols with no lasting results</div></div>
+      <div class="pain-item"><div class="pain-icon">✗</div><div class="pain-text">You react to everything — food, environment, stress — and nobody can explain why</div></div>
+      <div class="pain-item"><div class="pain-icon">✗</div><div class="pain-text">Every new doctor treats one symptom while the bigger picture keeps getting worse</div></div>
+      <div class="pain-item"><div class="pain-icon">✗</div><div class="pain-text">You've been dismissed, told it's anxiety, or handed another prescription</div></div>
+      <div class="pain-item"><div class="pain-icon">✗</div><div class="pain-text">You've spent thousands guessing — and you're exhausted and no closer to answers</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROTOCOL SECTION -->
+<div style="background:#fff;padding:80px 60px;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-kicker">The Protocol That Actually Works</div>
+    <h2 class="section-title">The <em>C.L.E.A.R.</em> Protocol.<br>The order matters.</h2>
+    <p style="font-size:16px;color:var(--ink2);line-height:1.7;max-width:680px;margin-bottom:48px;letter-spacing:-0.01em;">Dr. Jaban uses a clear 4-step sequence built from over a decade of treating the sickest clients — the ones who'd already tried everything. The order matters. Most protocols fail because they skip steps 1 and 2.</p>
+
+    <div style="display:flex;flex-direction:column;gap:0;">
+
+      <div class="proto-col" style="display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid #e0eaf5;">
+        <div style="background:var(--bg-grad);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;">
+          <div style="font-family:'Poppins',sans-serif;font-size:44px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-0.04em;">C</div>
+          <div style="width:2px;flex:1;background:rgba(0,196,204,0.2);margin-top:8px;"></div>
+        </div>
+        <div style="padding:28px 32px;">
+          <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Comprehensive Assessment</div>
+          <div style="font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;margin-bottom:10px;">Map Everything — Not Just Your Labs</div>
+          <p style="font-size:14px;color:var(--ink2);line-height:1.7;margin:0;">Before anything else, we need the full picture. Not just your infections or your hormones — your water, your air, your food, your environment, your nervous system, your energy account. Most doctors find pieces. We map the whole backpack before we touch a single supplement.</p>
+        </div>
+      </div>
+
+      <div class="proto-col" style="display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid #e0eaf5;">
+        <div style="background:var(--bg-grad);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;">
+          <div style="font-family:'Poppins',sans-serif;font-size:44px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-0.04em;">L</div>
+          <div style="width:2px;flex:1;background:rgba(0,196,204,0.2);margin-top:8px;"></div>
+        </div>
+        <div style="padding:28px 32px;">
+          <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Load Reduction</div>
+          <div style="font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;margin-bottom:10px;">Stop Digging the Hole Deeper</div>
+          <p style="font-size:14px;color:var(--ink2);line-height:1.7;margin:0;">Every treatment requires energy your body may not have. If you're running 40 supplements, doing IV therapy three times a week, and following five protocols simultaneously — you're not healing. You're bankrupt. We cut the load down to what your body can actually process right now.</p>
+        </div>
+      </div>
+
+      <div class="proto-col" style="display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid #e0eaf5;">
+        <div style="background:var(--bg-grad);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;">
+          <div style="font-family:'Poppins',sans-serif;font-size:44px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-0.04em;">E</div>
+          <div style="width:2px;flex:1;background:rgba(0,196,204,0.2);margin-top:8px;"></div>
+        </div>
+        <div style="padding:28px 32px;">
+          <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Environmental Optimization</div>
+          <div style="font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;margin-bottom:10px;">Build a Life That Supports Healing</div>
+          <p style="font-size:14px;color:var(--ink2);line-height:1.7;margin:0;">You can't supplement your way out of a toxic environment. If you're detoxing mold while breathing it in your bedroom every night, you're bailing water out of a sinking boat without plugging the hole. The water you drink, the air you breathe, where you sleep — all of it either supports healing or blocks it.</p>
+        </div>
+      </div>
+
+      <div class="proto-col" style="display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid #e0eaf5;">
+        <div style="background:var(--bg-grad);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;">
+          <div style="font-family:'Poppins',sans-serif;font-size:44px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-0.04em;">A</div>
+          <div style="width:2px;flex:1;background:rgba(0,196,204,0.2);margin-top:8px;"></div>
+        </div>
+        <div style="padding:28px 32px;">
+          <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Autonomic Regulation</div>
+          <div style="font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;margin-bottom:10px;">Get Your Nervous System Out of Fight-or-Flight</div>
+          <p style="font-size:14px;color:var(--ink2);line-height:1.7;margin:0;">When your nervous system is stuck in survival mode, your body treats everything as a threat — food, supplements, treatment itself. Histamine reactions, mast cell activation, chemical sensitivities — many of these aren't just immune problems. They're a nervous system that never learned it was safe. We fix that before we ask your body to fight.</p>
+        </div>
+      </div>
+
+      <div class="proto-col" style="display:grid;grid-template-columns:80px 1fr;">
+        <div style="background:var(--bg-grad);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;">
+          <div style="font-family:'Poppins',sans-serif;font-size:44px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-0.04em;">R</div>
+        </div>
+        <div style="padding:28px 32px;">
+          <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Removal of Burdens</div>
+          <div style="font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;margin-bottom:10px;">Systematically Remove the Books — One at a Time</div>
+          <p style="font-size:14px;color:var(--ink2);line-height:1.7;margin:0;">Now — and only now — we address what's actively making you sick. Lyme, mold, parasites, heavy metals, chronic infections. Not all at once. We identify what's weighing you down most right now and remove it in the order your body can actually handle. This is where most protocols start. It's where ours finishes.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:40px;background:var(--cream);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:20px 24px;">
+      <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-0.02em;">This is what the Health Roadmap Call maps out for you.</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;">Where you are in this sequence. What's been skipped. What needs to happen first so everything else can actually work.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT HAPPENS ON THE CALL -->
+<div class="offer">
+  <div class="offer-inner">
+    <div class="section-kicker" style="color:var(--accent);">What Happens on the Call</div>
+    <h2 class="section-title" style="color:#fff;">40 minutes.<br><em style="color:var(--accent);">Real answers.</em> A clear path forward.</h2>
+    <div class="offer-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;">
+      <div class="offer-card">
+        <div class="offer-card-num">01</div>
+        <div class="offer-card-title">Your Full History Reviewed</div>
+        <div class="offer-card-desc">You'll complete a detailed health assessment before the call. Our advisor arrives prepared — not starting from scratch. This isn't a generic intake. It's a clinical conversation about your full picture.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card-num">02</div>
+        <div class="offer-card-title">Map Your Starters, Burdens &amp; Effects</div>
+        <div class="offer-card-desc">We identify what made your body weak (starters), what's actively making you sick (burdens), and what symptoms those burdens are driving (effects). Most doctors only treat the effects. We go upstream.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card-num">03</div>
+        <div class="offer-card-title">Identify Where You Are in the Protocol</div>
+        <div class="offer-card-desc">Based on your history, we identify exactly which step of the sequence you're stuck on and what needs to happen first — so the next thing you do actually works instead of making you crash.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card-num">04</div>
+        <div class="offer-card-title">Practitioner Match &amp; Clear Next Steps</div>
+        <div class="offer-card-desc">We match you to the right provider on Dr. Jaban's team for your case complexity, walk you through what working with us looks like, and give you a clear answer on whether we're the right fit.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BONUSES -->
+<div class="bonuses">
+  <div class="bonuses-inner">
+    <div class="section-kicker">Included With Your Call</div>
+    <h2 class="section-title">$138.99 in bonuses.<br>Yours for <em>$19.99.</em></h2>
+    <div class="bonus-list">
+      <div class="bonus-item">
+        <div class="bonus-badge">Bonus 1</div>
+        <div class="bonus-content">
+          <div class="bonus-title">Dr. Jaban's 8-Week Health Foundations Starter Kit</div>
+          <div class="bonus-desc">Four foundational modules covering nervous system reset, mindset, detox protocols, and high-impact biohacking practices. Dr. Jaban's essential recommendations in one resource.</div>
+          <div class="bonus-value">$99 value — included free</div>
+        </div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-badge">Bonus 2</div>
+        <div class="bonus-content">
+          <div class="bonus-title">$20 Gift Card to Dr. Jaban's E-Store</div>
+          <div class="bonus-desc">Redeemable on supplements (CellCore, Apex Energetics, Xymogen, Ultra Biome) and functional labs (Mosaic Diagnostics, Vibrant Wellness, LabCorp). Ships internationally.</div>
+          <div class="bonus-value">$20 value — included free</div>
+        </div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-badge">Bonus 3</div>
+        <div class="bonus-content">
+          <div class="bonus-title">1 Month Access to Chasing Health Membership</div>
+          <div class="bonus-desc">Bi-weekly live nervous system training, monthly live cleanses and lab reviews with Dr. Jaban, a parent support group, and a community of people navigating complex chronic illness.</div>
+          <div class="bonus-value">$19.99 value — included free</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY DR JABAN -->
+<div class="why">
+  <div class="why-inner">
+    <div class="section-kicker" style="color:var(--accent);">Why Our Clinic</div>
+    <h2 class="section-title" style="color:#fff;">We don't treat symptoms.<br>We <em style="color:var(--accent);">find the fire.</em></h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">10K+</div>
+        <div class="why-title">Clients Worldwide</div>
+        <div class="why-desc">Dr. Jaban has worked with clients across the globe — from ages under 1 to 94 — specializing in the cases that have stumped every other doctor.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">10+</div>
+        <div class="why-title">Years in Practice</div>
+        <div class="why-desc">Over a decade of clinical experience in Lyme, mold toxicity, PANS/PANDAS, parasites, MCAS, histamine, and complex chronic illness — virtually, worldwide.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">100%</div>
+        <div class="why-title">Personalized Protocols</div>
+        <div class="why-desc">No one-size-fits-all templates. Every protocol is built around your unique biochemical individuality — your labs, your history, your burden load, your sensitivity.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEET DR JABAN -->
+<div style="background:var(--bg-grad);padding:80px 60px;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,196,204,0.12) 0%,transparent 65%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:-60px;left:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,141,40,0.07) 0%,transparent 65%);pointer-events:none;"></div>
+  <div class="meet-inner" style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:280px 1fr;gap:60px;align-items:center;position:relative;z-index:1;">
+
+    <!-- PHOTO -->
+    <div class="meet-photo" style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+      <div style="width:260px;height:260px;border-radius:50%;overflow:hidden;border:3px solid rgba(0,196,204,0.4);box-shadow:0 0 60px rgba(0,196,204,0.2),0 0 120px rgba(0,196,204,0.08);">
+        <img src="https://assets.cdn.filesafe.space/yd8LYbKg047eNk7LXyyT/media/67ababed192469fd05a428aa.png" alt="Dr. Jaban Moore" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:16px;font-weight:700;color:#fff;letter-spacing:-0.02em;">Dr. Jaban Moore, DC</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-top:4px;opacity:0.85;">Functional Medicine · Chiropractic<br>Redefining Wellness Center</div>
+      </div>
+    </div>
+
+    <!-- BIO -->
+    <div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Meet Dr. Jaban</div>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:800;color:#fff;letter-spacing:-0.04em;line-height:1.1;margin-bottom:20px;">I want to be the <span style="font-family:'Fraunces',serif;font-style:italic;font-weight:900;color:var(--accent);">last</span> doctor you need to see.</h2>
+      <p style="font-size:15px;color:rgba(255,255,255,0.78);line-height:1.75;margin-bottom:16px;letter-spacing:-0.01em;">Dr. Jaban's path to functional medicine started when he watched his mother spend 30 years on disability — misdiagnosed, medicated for symptoms that were never the real problem. He became a doctor to find the answers the system missed.</p>
+      <p style="font-size:15px;color:rgba(255,255,255,0.78);line-height:1.75;margin-bottom:28px;letter-spacing:-0.01em;">Over 10 years and thousands of clients later — including his own battle with Lyme disease — Dr. Jaban has built a clinical framework around one question: not <em style="color:rgba(255,255,255,0.6);">what's making you sick</em>, but <strong style="color:#fff;font-weight:600;">what's blocking you from getting well.</strong></p>
+
+      <div class="meet-stats" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:14px 16px;">
+          <div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.04em;text-shadow:0 0 16px rgba(0,196,204,0.4);">10,000+</div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.5);margin-top:3px;">Clients worldwide</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:14px 16px;">
+          <div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.04em;text-shadow:0 0 16px rgba(0,196,204,0.4);">10+ Yrs</div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.5);margin-top:3px;">In practice</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:14px 16px;">
+          <div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.04em;text-shadow:0 0 16px rgba(0,196,204,0.4);">Virtual</div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.5);margin-top:3px;">Worldwide via Zoom</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:14px 16px;">
+          <div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.04em;text-shadow:0 0 16px rgba(0,196,204,0.4);">Lyme · Mold</div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.5);margin-top:3px;">Parasites · PANS · MCAS</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+  <div class="testi-inner">
+    <div class="section-kicker">Client Stories</div>
+    <h2 class="section-title">Real clients.<br><em>Real results.</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"I had been in a low-histamine prison for two years. Every new food felt like a risk. After six months with Dr. Jaban's team, I'm eating freely again. They found the mold and the parasite nobody else looked for."</div>
+        <div class="testi-name">— Sarah M. · Virtual Client</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"The pulse method changed everything. Every other protocol pushed me into a flare. This one actually worked. My world has expanded. I can't believe the difference six months makes."</div>
+        <div class="testi-name">— James T. · Kansas City</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"I finally understand why my body was reacting to everything. The endometriosis, the anxiety, the food reactions — it was all connected. Dr. Jaban's team found the fire nobody else looked for."</div>
+        <div class="testi-name">— Rachel K. · Virtual Client</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div class="final-cta-inner">
+    <div class="section-kicker" style="color:var(--accent);text-align:center;">One Call Changes Everything</div>
+    <div class="final-labs">🧪 Free Starter Labs for the First 12 Care Plans</div>
+    <h2 class="final-cta-title">Stop guessing.<br>Start <em>finding answers.</em></h2>
+    <p class="final-cta-sub">You deserve a practitioner who actually looks for what's driving your symptoms — not just manages them. That's what this call is for.</p>
+    <div class="final-price">
+      <div class="final-price-old">$140</div>
+      <div><span class="final-price-new">$19</span><span class="final-price-cents" style="color:#fff">.99</span></div>
+    </div>
+    <br>
+    <a href="#book" class="final-cta-btn">Book My Health Roadmap Call →</a>
+    <div class="final-cta-note">Call is with a new client advisor, not a doctor · Virtual via Zoom · Worldwide</div>
+  </div>
+</div>
+
+<!-- SCHEDULER SECTION (GHL) -->
+<div id="book" style="background:#ffffff;padding:60px 60px 0;padding-bottom:80px;text-align:center;">
+  <div style="max-width:600px;margin:0 auto;">
+    <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Book Your Call</div>
+    <h2 style="font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-0.04em;margin-bottom:8px;">Choose Your Time</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:0;">Select a time that works for you. You'll receive a confirmation and assessment form immediately after booking.</p>
+  </div>
+    <!-- GHL calendar element goes directly below this custom code block -->
+</div>
+
+<script>
+(function(){
+  // Show the sticky bar once the visitor scrolls past the hero.
+  var bar=document.getElementById('stickyBar');
+  function onScroll(){ if(bar){ bar.classList.toggle('visible', window.scrollY > window.innerHeight*0.8); } }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // "Book" buttons scroll to the GHL calendar element below this block (falls back to the "Choose Your Time" heading).
+  document.addEventListener('click', function(e){
+    var a=e.target.closest && e.target.closest('a[href="#book"]');
+    if(!a){ return; }
+    var t=document.querySelector('.c-calendar, [id^="calendar-"]') || document.getElementById('book');
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+})();
+</script>
