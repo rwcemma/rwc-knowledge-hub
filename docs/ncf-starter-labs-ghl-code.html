@@ -1,4 +1,4 @@
-<!-- NCF Discovery: Free Starter Labs for the First 12 Care Plans. Paste into the GHL Custom Code element. -->
+<!-- NCF Discovery: Free Starter Labs for the First 12 Care Plans. Paste into one GHL Custom Code element. The booking calendar is embedded at the bottom. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -565,7 +565,10 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
     <h2 style="font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-0.04em;margin-bottom:8px;">Choose Your Time</h2>
     <p style="font-size:14px;color:var(--muted);margin-bottom:0;">Select a time that works for you. You'll receive a confirmation and assessment form immediately after booking.</p>
   </div>
-    <!-- GHL calendar element goes directly below this custom code block -->
+    <!-- GHL booking calendar -->
+  <div style="max-width:900px;margin:32px auto 0;">
+    <iframe src="https://api.leadconnectorhq.com/widget/booking/Gjic3qQ7yPHKayphnx5e" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="2Ex2ntnYAi8hobQVQ08H_1797516466435"></iframe><br><script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+  </div>
 </div>
 
 <script>
@@ -574,11 +577,11 @@ body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink);overflow-
   var bar=document.getElementById('stickyBar');
   function onScroll(){ if(bar){ bar.classList.toggle('visible', window.scrollY > window.innerHeight*0.8); } }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  // "Book" buttons scroll to the GHL calendar element below this block (falls back to the "Choose Your Time" heading).
+  // "Book" buttons scroll smoothly to the booking calendar.
   document.addEventListener('click', function(e){
     var a=e.target.closest && e.target.closest('a[href="#book"]');
     if(!a){ return; }
-    var t=document.querySelector('.c-calendar, [id^="calendar-"]') || document.getElementById('book');
+    var t=document.getElementById('book');
     if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
   });
 })();
