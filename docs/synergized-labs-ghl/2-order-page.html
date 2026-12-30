@@ -1,0 +1,139 @@
+<!--
+  SYNERGIZED LABS · ORDER PAGE (Dr. Jaban) · GHL custom code
+  Paste into one Custom Code element on the order step (section full width, padding 0).
+  The GHL order form (2lPne60Bn9fLHdeWc0cT) is embedded as-is. In that form's settings, set the on-submit redirect to the book-call step.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.sl-scope,.sl-scope *{box-sizing:border-box}
+.sl-scope{--navy:#040e68;--ink:#1f2a5c;--ink2:#3d4a78;--muted:#5b6a92;--aqua:#00c4cc;--aqua-d:#00a3ab;--aqua-l:#e3f7f8;--orange:#ff8d28;--orange-d:#f07a12;--bg:#f4f6fb;--line:#dfe5f2;
+ font-family:Poppins,system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased;width:100%}
+.sl-scope p{margin:0 0 1em}
+.sl-scope img{max-width:100%;display:block}
+.sl-scope a{color:inherit}
+.sl-scope h1,.sl-scope h2,.sl-scope h3{font-family:Poppins,system-ui,sans-serif;color:var(--navy);letter-spacing:-.02em;line-height:1.15;margin:0 0 .45em;font-weight:700;text-transform:none}
+.sl-scope h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.03em}
+.sl-scope h2{font-size:clamp(24px,2.6vw,32px)}
+.sl-scope h3{font-size:18px}
+.sl-scope em.f{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;color:var(--aqua);letter-spacing:-.01em}
+.sl-scope .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.sl-scope .narrow{max-width:780px}
+.sl-scope .top{background:var(--navy)}
+.sl-scope .top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.sl-scope .top img{height:38px;width:auto}
+.sl-scope .top .sec{display:flex;align-items:center;gap:8px;color:#aab6e0;font-size:13px;font-weight:600}
+.sl-scope .top .sec svg{width:16px;height:16px;stroke:var(--aqua);fill:none;stroke-width:2}
+.sl-scope .hero{background:radial-gradient(900px 420px at 85% 0,#dff6f8 0,transparent 60%),linear-gradient(180deg,var(--bg),#fff);padding:56px 0 30px;text-align:center}
+.sl-scope .hero .sub{font-size:19px;color:var(--ink2);max-width:680px;margin:0 auto 22px}
+.sl-scope .kick{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:18px}
+.sl-scope .kick i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--aqua);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.sl-scope .steps{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 auto}
+.sl-scope .steps .s{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--muted)}
+.sl-scope .steps .s b{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;background:#fff}
+.sl-scope .steps .s.on{color:var(--navy)}.sl-scope .steps .s.on b{border-color:var(--aqua);background:var(--aqua);color:#fff}
+.sl-scope .steps .s.done b{border-color:var(--aqua);color:var(--aqua-d)}
+.sl-scope .steps .bar{width:56px;height:2px;background:var(--line)}
+.sl-scope .steps .bar.done{background:var(--aqua)}
+.sl-scope .main{padding:30px 0 70px}
+.sl-scope .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:start}
+.sl-scope .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 60px -40px rgba(4,14,104,.35)}
+.sl-scope .formcard{padding:14px}
+.sl-scope .formcard iframe{width:100%;border:none;border-radius:14px;display:block}
+.sl-scope .note{font-size:14px;color:var(--muted);text-align:center;margin:14px 0 0}
+.sl-scope .sum{position:sticky;top:20px}
+.sl-scope .sum .lbl{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua-d);margin-bottom:6px}
+.sl-scope .sum h3{font-size:22px;margin-bottom:14px}
+.sl-scope ul.ck{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.sl-scope ul.ck li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:var(--ink2)}
+.sl-scope ul.ck li i{width:22px;height:22px;border-radius:50%;background:var(--aqua-l);color:var(--aqua-d);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.sl-scope ul.ck li i svg{width:12px;height:12px}
+.sl-scope .row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px dashed var(--line);font-weight:600;color:var(--ink2)}
+.sl-scope .row s{color:var(--muted)}
+.sl-scope .today{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:16px;padding:14px 18px;margin:8px 0 14px}
+.sl-scope .today span{font-weight:700;color:var(--navy)}
+.sl-scope .today b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:40px;color:var(--orange);line-height:1}
+.sl-scope .fine{font-size:13px;color:var(--muted);margin:0 0 6px}
+.sl-scope .deadline{display:flex;gap:10px;align-items:flex-start;background:#fff4ea;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;color:#a14f00;margin-bottom:10px}
+.sl-scope .trust{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:34px 0 0}
+.sl-scope .trust span{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--navy)}
+.sl-scope .trust span i{color:var(--aqua-d);display:flex}.sl-scope .trust span i svg{width:15px;height:15px}
+.sl-scope .faq{background:var(--bg);padding:64px 0}
+.sl-scope .faq h2{text-align:center;margin-bottom:24px}
+.sl-scope details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+.sl-scope summary{list-style:none;cursor:pointer;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:16px;font-size:17px}
+.sl-scope summary::-webkit-details-marker{display:none}
+.sl-scope summary:after{content:"+";color:var(--aqua-d);font-size:22px;line-height:1;transition:transform .2s}
+.sl-scope details[open] summary:after{transform:rotate(45deg)}
+.sl-scope details p{margin:12px 0 0;color:var(--ink2)}
+.sl-scope .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#fff!important;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;padding:16px 30px;box-shadow:0 10px 24px -10px rgba(255,141,40,.75);transition:all .2s;border:0;cursor:pointer}
+.sl-scope .btn:hover{background:var(--orange-d);transform:translateY(-1px)}
+.sl-scope .btn.ghost{background:#fff;color:var(--navy)!important;border:2px solid var(--line);box-shadow:none}
+.sl-scope .btn.ghost:hover{border-color:var(--aqua)}
+.sl-scope .calcard{max-width:900px;margin:0 auto;padding:18px}
+.sl-scope .calcard iframe{width:100%;border:none;min-height:760px;display:block}
+.sl-scope .vid{max-width:820px;margin:8px auto 0;border-radius:24px;overflow:hidden;background:var(--navy);box-shadow:0 40px 80px -40px rgba(4,14,104,.55);position:relative}
+.sl-scope .vid video{width:100%;display:block;background:var(--navy)}
+.sl-scope .vlbl{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 12px}
+.sl-scope .nudge{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:26px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 20px;max-width:620px}
+.sl-scope .nudge b{color:var(--navy)}
+.sl-scope .tl{display:grid;gap:14px}
+.sl-scope .tl .it{display:grid;grid-template-columns:48px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.sl-scope .tl .it .n{width:48px;height:48px;border-radius:14px;background:var(--aqua-l);color:var(--aqua-d);display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:22px}
+.sl-scope .tl .it h3{margin:2px 0 4px}
+.sl-scope .tl .it p{margin:0;color:var(--ink2);font-size:15px}
+.sl-scope .booked{background:var(--navy);color:#fff;border:0}
+.sl-scope .booked h3{color:#fff;font-size:21px}
+.sl-scope .booked p{color:#c9d3f0;font-size:15px;margin:0 0 6px}
+.sl-scope .booked .ic{width:46px;height:46px;border-radius:14px;background:rgba(0,196,204,.18);color:var(--aqua);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.sl-scope .booked .ic svg{width:24px;height:24px}
+.sl-scope .bonus{background:linear-gradient(135deg,#008f96,#00c4cc);color:#04104f;border:0}
+.sl-scope .bonus h3{color:#04104f}
+.sl-scope .bonus p{color:#062a5e;font-size:15px}
+.sl-scope .bonus .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:10px;padding:6px 12px;transform:rotate(-2deg);margin-bottom:12px}
+.sl-scope .stack{display:grid;gap:18px}
+.sl-scope .foot{background:var(--navy);color:#aab6e0;text-align:center;padding:40px 0 48px;font-size:13px}
+.sl-scope .foot img{height:36px;width:auto;margin:0 auto 14px}
+.sl-scope .foot p{max-width:760px;margin:0 auto 8px}
+.sl-scope .foot a{color:#fff}
+@media (max-width:900px){.sl-scope .grid{grid-template-columns:1fr}.sl-scope .sum{position:static}.sl-scope .top .sec{display:none}.sl-scope .steps .bar{width:24px}}
+</style>
+<div class="sl-scope">
+<nav class="top"><div class="wrap"><img src="https://cdn.prod.website-files.com/6a5d0daed8efe08bd61817de/6a5e0675d473cee1365b0eb5_jaban-logo-white-scaled.png" alt="Dr. Jaban Moore"><span class="sec"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span></div></nav>
+<header class="hero"><div class="wrap">
+ <h1>You're one step away from <em class="f">clarity</em> in your health journey.</h1>
+ <p class="sub">Order your Synergized Labs blood test below. It takes about 2 minutes.</p>
+ <div class="steps"><div class="s on"><b>1</b>Order your test</div><div class="bar"></div><div class="s"><b>2</b>Book your results call</div></div>
+</div></header>
+<section class="main"><div class="wrap">
+ <div class="grid">
+  <div>
+   <div class="card formcard">
+    <iframe src="https://api.leadconnectorhq.com/widget/form/2lPne60Bn9fLHdeWc0cT" style="width:100%;height:1273px;border:none;border-radius:14px" id="inline-2lPne60Bn9fLHdeWc0cT" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Synergized Labs" data-height="1273" data-layout-iframe-id="inline-2lPne60Bn9fLHdeWc0cT" data-form-id="2lPne60Bn9fLHdeWc0cT" title="Synergized Labs"></iframe>
+    <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+   </div>
+   <p class="note">You'll get a confirmation email right away with your shipping details and prep tips.</p>
+  </div>
+  <aside class="card sum">
+   <div class="lbl">Your order</div>
+   <h3>Synergized Labs</h3>
+   <ul class="ck"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i><span>At-home blood test</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i><span>Results report with personalized insights</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i><span>45-minute results call with a patient advisor from Dr. Jaban's team</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i><span>Bonus: Health Foundations Course ($99 value) and 1 free month of Chasing Health ($19 value)</span></li></ul>
+   <div class="row"><span>Total value</span><s>$368</s></div>
+   <div class="today"><span>Today</span><b>$127</b></div>
+   <div class="deadline">⏳ New Year price ends Thursday, January 7 at 11:59 PM PST.</div>
+   <p class="fine">We ship to every US state except NY, NJ and RI.</p>
+  </aside>
+ </div>
+ <div class="trust"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i>Needle-free, at home</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i>CLIA-certified lab</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i>Prepaid shipping both ways</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i>Results in 7 to 10 days</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></i>Secure checkout</span></div>
+</div></section>
+<section class="faq"><div class="wrap narrow">
+ <h2>Questions before you <em class="f">order</em></h2>
+ <details open><summary>When will I get my results?</summary><p>7 to 10 days from when the lab receives your sample. Your results call is booked to line up with them.</p></details>
+ <details><summary>What if I'm nervous about collecting my own sample?</summary><p>The device is needle-free and takes about 5 minutes. If you'd like help, there's live help on video.</p></details>
+ <details><summary>What happens on the results call?</summary><p>A patient advisor from Dr. Jaban's team walks you through your report. If you want help with next steps, they'll share what working with the clinic looks like. No pressure: your report is yours either way.</p></details>
+ <details><summary>What's your refund policy?</summary><p>We'll refund your order as long as you haven't used your test yet. Once you've used it, the sale is final. If there's an error with the test, we'll ship you a replacement.</p></details>
+</div></section>
+<footer class="foot"><div class="wrap"><img src="https://cdn.prod.website-files.com/6a5d0daed8efe08bd61817de/6a5e0675d473cee1365b0eb5_jaban-logo-white-scaled.png" alt="Dr. Jaban Moore"><p>For informational purposes only. This test does not diagnose, treat, cure, or prevent any disease and is not a substitute for care from your healthcare provider. If a result concerns you, follow up with your doctor. US residents only. New Year price valid through Thursday, January 7, 2027 at 11:59 PM PST.</p></div></footer>
+</div>
+<script>(function(){var r=document.currentScript.previousElementSibling;function fit(){if(!r)return;r.style.marginLeft='0';r.style.width='';var cw=document.documentElement.clientWidth;r.style.width=cw+'px';r.style.maxWidth=cw+'px';var l=r.getBoundingClientRect().left;r.style.marginLeft=(-l)+'px';}
+var a=r.parentElement;while(a&&a!==document.body){var cs=getComputedStyle(a);if(cs.overflowX!=='visible')a.style.overflow='visible';a=a.parentElement;}
+fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,500);setTimeout(fit,2000);})();</script>
