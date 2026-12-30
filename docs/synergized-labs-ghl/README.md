@@ -18,7 +18,6 @@ There are four files. Each one is pasted into one **Custom Code** element on its
 ## Images to re-host before going live
 The sales page borrows its product photos from Dr. Jess's draft site (`dje-bf-sales-draft.vercel.app`). Upload these to GHL Media and swap in the new URLs:
 - `device.jpg`
-- `kit-box.jpg`
 - the 5 how-to photos in the step slideshow (`reel/1-place.jpg` … `reel/5-mail.jpg`; these are inside the script near the bottom)
 
 The logo, headshot and videos load from Dr. Jaban's Webflow CDN. They keep working as long as those files stay in Webflow.
